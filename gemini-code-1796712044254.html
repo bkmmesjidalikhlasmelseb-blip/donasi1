@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Donasi Rehabilitasi Masjid Al-Ikhlas - Bingkai Kubah Emas</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          arabic: ['"Amiri"', 'serif'],
+        },
+        colors: {
+          emeraldSoft: {
+            50: '#eef9f4',
+            100: '#dcf3e8',
+            200: '#bce6d2',
+            700: '#216147',
+            800: '#1c533c',
+            900: '#15422f',
+            950: '#0f3324',
+          },
+          goldSoft: {
+            300: '#f3d87c',
+            400: '#e5c158',
+            500: '#d4af37',
+            600: '#a6821c',
+          }
+        }
+      }
+    }
+  }
+</script>
+<style>
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 100dvh;
+    background-color: #296d51;
+    color: #f4fbf7;
+    overflow: hidden;
+  }
+  .app-shell {
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    margin: 0 auto;
+    background-color: #296d51;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    padding-top: max(10px, env(safe-area-inset-top));
+    overflow: hidden;
+  }
+  @media (min-width: 520px) {
+    .app-shell {
+      max-width: 480px;
+    }
+  }
+
+  /* Bingkai Lengkungan Kubah & Garis Emas Halus (Model 2) */
+  .islamic-arch-bg {
+    position: absolute;
+    inset: 6px;
+    border-radius: 26px 26px 18px 18px;
+    border: 1px solid rgba(243, 216, 124, 0.55);
+    box-shadow: inset 0 0 26px rgba(243, 216, 124, 0.12);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .islamic-arch-bg::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 156px;
+    height: 15px;
+    border-bottom: 1px solid rgba(243, 216, 124, 0.65);
+    border-left: 1px solid rgba(243, 216, 124, 0.65);
+    border-right: 1px solid rgba(243, 216, 124, 0.65);
+    border-radius: 0 0 999px 999px;
+  }
+  .dome-silhouette {
+    position: absolute;
+    top: -8px;
+    right: -12px;
+    width: 155px;
+    height: 115px;
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .arch-card {
+    background: linear-gradient(160deg, rgba(21, 66, 47, 0.9), rgba(15, 51, 36, 0.95));
+    border-color: rgba(243, 216, 124, 0.45);
+  }
+
+  /* Marquee Berjalan Halus */
+  .marquee-wrap {
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+  }
+  .marquee-track {
+    display: inline-flex;
+    animation: marqueeScroll 26s linear infinite;
+  }
+  .marquee-wrap.paused .marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes marqueeScroll {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Shimmer Emas Lembut pada Kartu Target */
+  .shimmer-card {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(243, 216, 124, 0.16), transparent);
+    transform: skewX(-20deg);
+    animation: shimmerSweep 4.5s infinite;
+  }
+  @keyframes shimmerSweep {
+    0% { left: -120%; }
+    55%, 100% { left: 160%; }
+  }
+
+  /* Sembunyikan Scrollbar tapi Tetap Bisa Digulir */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Denyut Lembut Tombol WA */
+  @keyframes softPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.018); }
+  }
+  .btn-wa-pulse {
+    animation: softPulse 2.8s ease-in-out infinite;
+  }
+</style>
+</head>
+<body class="font-sans antialiased select-none">
+
+<div id="appRoot" class="app-shell px-3.5 gap-2">
+
+  <!-- Bingkai Lengkungan & Siluet Kubah Islami Halus -->
+  <div class="islamic-arch-bg"></div>
+  <svg class="dome-silhouette text-goldSoft-300" viewBox="0 0 200 140" fill="currentColor" aria-hidden="true">
+    <path d="M100 8c-2.5 5-6 9-6 14 0 3.3 2.7 6 6 6s6-2.7 6-6c0-5-3.5-9-6-14zm0 22c-26 14-48 33-48 62v10H28v30h144v-30h-24V92c0-29-22-48-48-62zm-34 72h16v24H66v-24zm26 0h16v24H92v-24zm26 0h16v24h-16v-24z"/>
+  </svg>
+
+  <!-- Toast Notifikasi -->
+  <div id="toastBox" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-emeraldSoft-950/95 text-emerald-50 border border-goldSoft-400/50 text-xs font-semibold px-4 py-2 rounded-full shadow-lg opacity-0 -translate-y-2 transition-all duration-300 pointer-events-none whitespace-nowrap">
+    Tersalin!
+  </div>
+
+  <!-- 1. Header Atas -->
+  <header class="relative z-10 flex items-center justify-between pt-0.5 shrink-0">
+    <div class="flex items-center gap-2 min-w-0">
+      <div class="w-9 h-9 rounded-xl bg-emeraldSoft-950/85 border border-goldSoft-400/55 flex items-center justify-center shrink-0 shadow-sm">
+        <svg class="w-5 h-5 text-goldSoft-400" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C9.5 4.8 7 6.8 7 10.5V12H5v9h14v-9h-2v-1.5C17 6.8 14.5 4.8 12 2zm0 3.1c1.5 1.8 3 3.3 3 5.4V12H9v-1.5c0-2.1 1.5-3.6 3-5.4zM10 15h4v4h-4v-4z"/>
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <div class="font-arabic text-goldSoft-300 text-sm leading-none">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+        <h1 class="text-[13px] font-extrabold text-white tracking-tight truncate leading-tight mt-0.5">REHABILITASI MASJID AL-IKHLAS</h1>
+        <p class="text-[10px] text-emerald-200/90 truncate">Lingk. V Melati Seberang, Kel. Sidangkal</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="autoToggleBtn" onclick="toggleAutoCycle()" class="flex items-center gap-1.5 bg-emeraldSoft-950/80 border border-goldSoft-400/45 px-2.5 py-1.5 rounded-full text-[10px] font-bold text-emerald-100 active:scale-95 transition">
+        <span class="relative flex h-2 w-2">
+          <span id="autoDot" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-goldSoft-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-goldSoft-400"></span>
+        </span>
+        <span id="autoLabel">Auto</span>
+      </button>
+      <button onclick="bagikanFlyer()" aria-label="Bagikan" class="w-7 h-7 rounded-full bg-emeraldSoft-950/80 border border-goldSoft-400/45 flex items-center justify-center text-goldSoft-300 active:scale-95 transition">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. Ticker Teks Berjalan Relevan -->
+  <div id="marqueeBox" class="relative z-10 marquee-wrap bg-emeraldSoft-950/70 border border-goldSoft-400/35 rounded-full py-1 px-2 shrink-0">
+    <div class="marquee-track text-[10.5px] font-semibold text-emerald-100">
+      <span class="mx-4">✨ Mari sisihkan sebagian rezeki terbaik untuk Rehabilitasi &amp; Kenyamanan Ibadah Masjid Al-Ikhlas Sidangkal</span>
+      <span class="mx-4 text-goldSoft-300">•</span>
+      <span class="mx-4">🤲 Semoga setiap rupiah infaq &amp; wakaf menjadi amal jariyah yang terus mengalir pahalanya hingga akhirat</span>
+      <span class="mx-4 text-goldSoft-300">•</span>
+      <span class="mx-4">🕌 SK KUA Padangsidimpuan Selatan No. 07 Tahun 2026 • Bank Muamalat 2310044539 a.n. MASJID AL-IKHLAS</span>
+      <span class="mx-4 text-goldSoft-300">•</span>
+      <span class="mx-4">✨ Mari sisihkan sebagian rezeki terbaik untuk Rehabilitasi &amp; Kenyamanan Ibadah Masjid Al-Ikhlas Sidangkal</span>
+      <span class="mx-4 text-goldSoft-300">•</span>
+      <span class="mx-4">🤲 Semoga setiap rupiah infaq &amp; wakaf menjadi amal jariyah yang terus mengalir pahalanya hingga akhirat</span>
+      <span class="mx-4 text-goldSoft-300">•</span>
+      <span class="mx-4">🕌 SK KUA Padangsidimpuan Selatan No. 07 Tahun 2026 • Bank Muamalat 2310044539 a.n. MASJID AL-IKHLAS</span>
+    </div>
+  </div>
+
+  <!-- 3. Kartu Target Dana & Jadwal -->
+  <section class="relative z-10 shimmer-card arch-card border rounded-2xl p-3 flex items-center justify-between shadow-sm shrink-0">
+    <div>
+      <div class="flex items-center gap-1.5">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-200">Total Kebutuhan Dana</span>
+        <button onclick="bukaModalProposal()" class="text-[9.5px] font-bold bg-emeraldSoft-950/80 text-goldSoft-300 border border-goldSoft-400/40 px-2 py-0.5 rounded-full active:scale-95">
+          Proposal
+        </button>
+      </div>
+      <div class="text-[22px] font-extrabold text-white tracking-tight leading-tight mt-0.5">
+        Rp 157.850.000
+      </div>
+      <div class="text-[10px] text-emerald-200/90 mt-0.5">
+        Pelaksanaan: <strong class="text-goldSoft-300">Nov 2026 s.d. Selesai</strong>
+      </div>
+    </div>
+    <div class="text-right bg-emeraldSoft-950/75 border border-goldSoft-400/35 rounded-xl px-2.5 py-2 shrink-0">
+      <div class="text-[9px] uppercase tracking-wider text-emerald-300 font-semibold">Legalitas Resmi</div>
+      <div class="text-[11px] font-extrabold text-goldSoft-300 mt-0.5">SK KUA No. 07</div>
+      <div class="text-[9.5px] text-emerald-200">Tahun 2026</div>
+    </div>
+  </section>
+
+  <!-- 4. Kutipan Hadits Singkat dengan Garis Emas -->
+  <div class="relative z-10 bg-emeraldSoft-950/80 border border-goldSoft-400/40 border-l-4 border-l-goldSoft-400 rounded-xl px-3 py-2 shrink-0 shadow-xs">
+    <p id="haditsText" class="text-[11px] font-medium text-white leading-snug italic transition-opacity duration-300">
+      “Siapa yang membangun masjid karena Allah, maka Allah akan bangunkan baginya rumah di surga.” (HR. Bukhari &amp; Muslim)
+    </p>
+  </div>
+
+  <!-- 5. Navigasi Tab Segmented Pill (Slide 1: Pengurus & Panitia | Slide 2: Rincian RAB) -->
+  <div class="relative z-10 grid grid-cols-2 bg-emeraldSoft-950/80 border border-goldSoft-400/35 p-1 rounded-xl shrink-0">
+    <div id="tabIndicator" class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-emerald-700 border border-goldSoft-400/50 rounded-lg transition-transform duration-300 ease-out shadow-sm"></div>
+    <button id="btn-bkm" onclick="bukaTab('bkm')" class="relative z-10 py-1.5 text-[11.5px] font-extrabold text-white transition-colors">
+      👥 Pengurus &amp; Panitia
+    </button>
+    <button id="btn-rab" onclick="bukaTab('rab')" class="relative z-10 py-1.5 text-[11.5px] font-bold text-emerald-200 transition-colors">
+      📋 Rincian RAB
+    </button>
+  </div>
+
+  <!-- 6. Kontainer Konten Utama (Auto-Slide & Auto-Scroll, Berhenti Saat Ditekan) -->
+  <main id="scrollContainer" class="relative z-10 flex-1 overflow-y-auto no-scrollbar bg-emeraldSoft-950/40 border border-goldSoft-400/35 rounded-2xl p-2">
+    
+    <!-- SLIDE 1: PENGURUS INTI BKM, KOORDINATOR BIDANG, & PANITIA PELAKSANA SEJAJAR -->
+    <div id="panel-bkm" class="space-y-2">
+      <div class="grid grid-cols-3 gap-1.5 items-stretch">
+        
+        <!-- Kolom 1: Pengurus Inti BKM -->
+        <div class="arch-card border rounded-xl p-2 space-y-1.5">
+          <div class="text-[9px] font-extrabold uppercase tracking-wider text-goldSoft-300 border-b border-goldSoft-400/30 pb-1 leading-tight">
+            Pengurus Inti BKM
+          </div>
+          <div class="space-y-1 text-[9.5px] leading-tight">
+            <div>
+              <span class="text-emerald-300 text-[8px] block">Ketua BKM</span>
+              <span class="font-bold text-white">H. Sofyan Adli Hasibuan</span>
+            </div>
+            <div>
+              <span class="text-emerald-300 text-[8px] block">Wakil Ketua</span>
+              <span class="font-bold text-white">Sufriadi</span>
+            </div>
+            <div>
+              <span class="text-emerald-300 text-[8px] block">Sekretaris</span>
+              <span class="font-bold text-white">Darno</span>
+            </div>
+            <div>
+              <span class="text-emerald-300 text-[8px] block">Bendahara</span>
+              <span class="font-bold text-white">Indra Martua Nasution</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom 2: Koordinator Bidang -->
+        <div class="arch-card border rounded-xl p-2 space-y-1.5">
+          <div class="text-[9px] font-extrabold uppercase tracking-wider text-goldSoft-300 border-b border-goldSoft-400/30 pb-1 leading-tight">
+            Koordinator Bidang
+          </div>
+          <div class="space-y-1 text-[9.5px] leading-tight">
+            <div>
+              <span class="text-emerald-300 text-[8px] block">Bid. Idarah (Manajemen)</span>
+              <span class="font-bold text-white">H. Ahmad Bardan Hasibuan</span>
+            </div>
+            <div>
+              <span class="text-emerald-300 text-[8px] block">Bid. Imarah (Memakmurkan)</span>
+              <span class="font-bold text-white">H. Rustadi</span>
+            </div>
+            <div>
+              <span class="text-emerald-300 text-[8px] block">Bid. Ri'ayah (Pemeliharaan)</span>
+              <span class="font-bold text-white">Sudirman</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom 3: Panitia Pelaksana -->
+        <div class="arch-card border rounded-xl p-2 space-y-1.5">
+          <div class="text-[9px] font-extrabold uppercase tracking-wider text-goldSoft-300 border-b border-goldSoft-400/30 pb-1 leading-tight">
+            Panitia Pelaksana
+          </div>
+          <div class="space-y-1 text-[9.5px] leading-tight">
+            <div>
+              <span class="text-emerald-300 text-[8px] block">Ketua Panitia</span>
+              <span class="font-bold text-white">Sudirman</span>
+            </div>
+            <div>
+              <span class="text-emerald-300 text-[8px] block">Sekretaris</span>
+              <span class="font-bold text-white">Darno</span>
+            </div>
+            <div>
+              <span class="text-emerald-300 text-[8px] block">Bendahara &amp; Konfirmasi</span>
+              <span class="font-bold text-white">Amri Martua Nasution</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="flex items-center justify-between gap-2 bg-emeraldSoft-950/75 border border-goldSoft-400/25 rounded-xl px-2.5 py-1.5">
+        <span class="text-[9px] text-emerald-200 leading-snug">
+          SK KUA Kec. Padangsidimpuan Selatan No. 07 Tahun 2026.
+        </span>
+        <a href="https://wa.me/6282160029265?text=Assalamualaikum%20Pak%20Amri%2C%20saya%20ingin%20konfirmasi%20donasi%20Rehabilitasi%20Masjid%20Al-Ikhlas." target="_blank" class="shrink-0 bg-emerald-700 hover:bg-emerald-600 border border-goldSoft-400/45 text-white text-[9.5px] font-extrabold py-1 px-2.5 rounded-lg text-center transition">
+          💬 Chat Bendahara
+        </a>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: RINCIAN ANGGARAN BIAYA (RINCIAN DI ATAS, JUMLAH DI BAWAH) -->
+    <div id="panel-rab" class="hidden space-y-2 text-[11px]">
+      <div class="arch-card border rounded-xl p-2.5">
+        <div class="font-extrabold text-goldSoft-300 text-[10.5px] border-b border-goldSoft-400/30 pb-1 mb-1">
+          A. Pekerjaan Fisik &amp; Bangunan
+        </div>
+        <div class="space-y-1 text-emerald-100">
+          <div class="flex justify-between gap-2"><span>1. Perbaikan atap/genteng bocor</span><span class="font-bold text-white shrink-0">Rp 7.500.000</span></div>
+          <div class="flex justify-between gap-2"><span>2. Penggantian plafon rusak 220 m²</span><span class="font-bold text-white shrink-0">Rp 33.000.000</span></div>
+          <div class="flex justify-between gap-2"><span>3. Pengecatan dinding 450 m²</span><span class="font-bold text-white shrink-0">Rp 20.250.000</span></div>
+          <div class="flex justify-between gap-2"><span>4. Renovasi keramik wudhu &amp; WC</span><span class="font-bold text-white shrink-0">Rp 12.000.000</span></div>
+        </div>
+        <div class="flex justify-between gap-2 font-extrabold text-goldSoft-300 text-[10.5px] border-t border-goldSoft-400/30 pt-1 mt-1.5">
+          <span>Jumlah A</span>
+          <span>Rp 72.750.000</span>
+        </div>
+      </div>
+
+      <div class="arch-card border rounded-xl p-2.5">
+        <div class="font-extrabold text-goldSoft-300 text-[10.5px] border-b border-goldSoft-400/30 pb-1 mb-1">
+          B. Sarana &amp; Prasarana
+        </div>
+        <div class="space-y-1 text-emerald-100">
+          <div class="flex justify-between gap-2"><span>5. Karpet sajadah 10 Roll</span><span class="font-bold text-white shrink-0">Rp 25.000.000</span></div>
+          <div class="flex justify-between gap-2"><span>6. Sound system &amp; wireless mic</span><span class="font-bold text-white shrink-0">Rp 15.000.000</span></div>
+          <div class="flex justify-between gap-2"><span>7. AC / Kipas angin dinding 4 Unit</span><span class="font-bold text-white shrink-0">Rp 18.000.000</span></div>
+          <div class="flex justify-between gap-2"><span>8. Perbaikan listrik &amp; lampu</span><span class="font-bold text-white shrink-0">Rp 6.000.000</span></div>
+          <div class="flex justify-between gap-2"><span>9. Pengadaan mimbar khatib 1 Unit</span><span class="font-bold text-white shrink-0">Rp 5.500.000</span></div>
+        </div>
+        <div class="flex justify-between gap-2 font-extrabold text-goldSoft-300 text-[10.5px] border-t border-goldSoft-400/30 pt-1 mt-1.5">
+          <span>Jumlah B</span>
+          <span>Rp 69.500.000</span>
+        </div>
+      </div>
+
+      <div class="arch-card border rounded-xl p-2.5">
+        <div class="font-extrabold text-goldSoft-300 text-[10.5px] border-b border-goldSoft-400/30 pb-1 mb-1">
+          C. Operasional &amp; Tak Terduga
+        </div>
+        <div class="space-y-1 text-emerald-100">
+          <div class="flex justify-between gap-2"><span>10. Upah tenaga ahli / tukang 60 HOK</span><span class="font-bold text-white shrink-0">Rp 9.000.000</span></div>
+          <div class="flex justify-between gap-2"><span>11. Dana tak terduga 5%</span><span class="font-bold text-white shrink-0">Rp 6.600.000</span></div>
+        </div>
+        <div class="flex justify-between gap-2 font-extrabold text-goldSoft-300 text-[10.5px] border-t border-goldSoft-400/30 pt-1 mt-1.5">
+          <span>Jumlah C</span>
+          <span>Rp 15.600.000</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 7. Bottom Dock Rekening & Konfirmasi WA (Bingkai Emas Halus) -->
+  <footer class="relative z-10 bg-emeraldSoft-950/90 border border-goldSoft-400/50 rounded-2xl p-2.5 shrink-0 shadow-md">
+    <div class="flex items-center justify-between text-[10.5px] font-bold text-emerald-200 mb-1">
+      <span class="text-goldSoft-300 font-extrabold tracking-wide">BANK MUAMALAT</span>
+      <span>a.n. <strong class="text-white">MASJID AL - IKHLAS</strong></span>
+    </div>
+
+    <div class="flex items-center justify-between bg-emerald-900/90 border border-dashed border-goldSoft-400/55 rounded-xl px-3 py-1.5 mb-2">
+      <span id="rekText" class="text-[19px] font-extrabold tracking-wider text-white">2310044539</span>
+      <button id="salinBtn" onclick="salinRek()" class="bg-goldSoft-500 hover:bg-goldSoft-400 text-emeraldSoft-950 text-[11px] font-extrabold px-3 py-1.5 rounded-lg active:scale-95 transition">
+        <span id="salinLabel">Salin Rek</span>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2">
+      <a href="https://wa.me/6282160029265?text=Assalamualaikum%20Pak%20Amri%20Martua%20Nasution%2C%20saya%20ingin%20konfirmasi%20transfer%20donasi%20Rehabilitasi%20Masjid%20Al-Ikhlas." target="_blank" class="btn-wa-pulse flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 border border-emerald-300/40 text-white text-[11.5px] font-extrabold py-2 px-2 rounded-xl text-center transition">
+        <span>💬 Konfirmasi WA</span>
+      </a>
+      <button onclick="simpanKontak()" class="flex items-center justify-center gap-1.5 bg-emerald-800/90 hover:bg-emerald-700 border border-goldSoft-400/45 text-goldSoft-300 text-[11.5px] font-extrabold py-2 px-2 rounded-xl text-center active:scale-95 transition">
+        <span>👤 + Kontak Bendahara</span>
+      </button>
+    </div>
+  </footer>
+
+</div>
+
+<!-- Modal Ringkasan Proposal -->
+<div id="modalProposal" onclick="tutupModalProposal(event)" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs items-center justify-center p-4">
+  <div class="bg-emeraldSoft-900 border border-goldSoft-400/50 text-emerald-50 rounded-2xl max-w-sm w-full p-4 space-y-3 shadow-2xl">
+    <div class="flex items-center justify-between border-b border-goldSoft-400/35 pb-2">
+      <h2 class="text-sm font-extrabold text-goldSoft-300">Ringkasan Proposal Resmi</h2>
+      <button onclick="tutupModalProposal()" class="text-emerald-200 hover:text-white text-lg font-bold px-1">&times;</button>
+    </div>
+    <div class="text-[11.5px] space-y-1.5 leading-relaxed text-emerald-100">
+      <p><strong class="text-white">Kegiatan:</strong> Rehabilitasi &amp; Perbaikan Sarana Prasarana Masjid Al-Ikhlas</p>
+      <p><strong class="text-white">Lokasi:</strong> Lingk. V Melati Seberang, Kel. Sidangkal, Kec. Padangsidimpuan Selatan</p>
+      <p><strong class="text-white">Legalitas:</strong> SK Kepala KUA Padangsidimpuan Selatan No. 07 Tahun 2026</p>
+      <p><strong class="text-white">Pelaksanaan:</strong> November 2026 s.d. Selesai</p>
+      <p><strong class="text-white">Total RAB:</strong> Rp 157.850.000 (Seratus Lima Puluh Tujuh Juta Delapan Ratus Lima Puluh Ribu Rupiah)</p>
+    </div>
+    <div class="grid grid-cols-2 gap-2 pt-1">
+      <button onclick="salinRingkasanProposal()" class="bg-goldSoft-500 text-emeraldSoft-950 font-extrabold text-xs py-2 rounded-xl active:scale-95">
+        Salin Info
+      </button>
+      <button onclick="tutupModalProposal()" class="bg-emerald-800 border border-goldSoft-400/40 text-white font-bold text-xs py-2 rounded-xl active:scale-95">
+        Tutup
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let tabAktif = 'bkm';
+  let autoMode = true;
+  let sedangDitekan = false;
+  let autoTimer = null;
+  let haditsTimer = null;
+  let scrollFrame = null;
+  let arahScroll = 1;
+  let jedaScrollSampai = 0;
+
+  const daftarHadits = [
+    '“Siapa yang membangun masjid karena Allah, maka Allah akan bangunkan baginya rumah di surga.” (HR. Bukhari & Muslim)',
+    '“Sedekah tidak akan mengurangi harta sedikit pun, melainkan Allah akan menambah kemuliaan baginya.” (HR. Muslim)',
+    '“Apabila anak Adam wafat, terputuslah amalnya kecuali tiga perkara: sedekah jariyah, ilmu yang bermanfaat, dan anak shalih yang mendoakannya.” (HR. Muslim)'
+  ];
+  let indeksHadits = 0;
+
+  function tampilkanHadits(idx) {
+    const el = document.getElementById('haditsText');
+    if (!el) return;
+    el.style.opacity = '0';
+    setTimeout(() => {
+      el.innerText = daftarHadits[idx];
+      el.style.opacity = '1';
+    }, 250);
+  }
+
+  // Fungsi Ganti Tab (Slide 1: Pengurus & Panitia | Slide 2: Rincian RAB)
+  function bukaTab(namaTab) {
+    tabAktif = namaTab;
+    const btnBkm = document.getElementById('btn-bkm');
+    const btnRab = document.getElementById('btn-rab');
+    const panelBkm = document.getElementById('panel-bkm');
+    const panelRab = document.getElementById('panel-rab');
+    const indicator = document.getElementById('tabIndicator');
+    const scroller = document.getElementById('scrollContainer');
+
+    if (!btnBkm || !btnRab || !panelBkm || !panelRab || !indicator) return;
+
+    if (namaTab === 'bkm') {
+      indicator.style.transform = 'translateX(0%)';
+      btnBkm.classList.add('text-white', 'font-extrabold');
+      btnBkm.classList.remove('text-emerald-200', 'font-bold');
+      btnRab.classList.add('text-emerald-200', 'font-bold');
+      btnRab.classList.remove('text-white', 'font-extrabold');
+
+      panelBkm.classList.remove('hidden');
+      panelRab.classList.add('hidden');
+    } else {
+      indicator.style.transform = 'translateX(100%)';
+      btnRab.classList.add('text-white', 'font-extrabold');
+      btnRab.classList.remove('text-emerald-200', 'font-bold');
+      btnBkm.classList.add('text-emerald-200', 'font-bold');
+      btnBkm.classList.remove('text-white', 'font-extrabold');
+
+      panelRab.classList.remove('hidden');
+      panelBkm.classList.add('hidden');
+    }
+
+    if (scroller) {
+      scroller.scrollTop = 0;
+      arahScroll = 1;
+      jedaScrollSampai = Date.now() + 1200;
+    }
+  }
+
+  // Tekan layar -> otomatis stop slide & scroll; lepas layar -> otomatis jalan lagi
+  function tekanLayarMulai() {
+    sedangDitekan = true;
+    clearInterval(autoTimer);
+    const label = document.getElementById('autoLabel');
+    const dot = document.getElementById('autoDot');
+    const marquee = document.getElementById('marqueeBox');
+    if (marquee) marquee.classList.add('paused');
+    if (autoMode && label && dot) {
+      label.innerText = 'Jeda';
+      dot.classList.remove('animate-ping');
+    }
+  }
+
+  function lepasLayarSelesai() {
+    if (!sedangDitekan) return;
+    sedangDitekan = false;
+    jedaScrollSampai = Date.now() + 800;
+    const label = document.getElementById('autoLabel');
+    const dot = document.getElementById('autoDot');
+    const marquee = document.getElementById('marqueeBox');
+    if (marquee) marquee.classList.remove('paused');
+    if (autoMode) {
+      if (label && dot) {
+        label.innerText = 'Auto';
+        dot.classList.add('animate-ping');
+      }
+      mulaiIntervalSlide();
+    }
+  }
+
+  function mulaiIntervalSlide() {
+    clearInterval(autoTimer);
+    if (!autoMode || sedangDitekan) return;
+    const urutan = ['bkm', 'rab'];
+    autoTimer = setInterval(() => {
+      if (!sedangDitekan && autoMode) {
+        const nextIdx = (urutan.indexOf(tabAktif) + 1) % urutan.length;
+        bukaTab(urutan[nextIdx]);
+      }
+    }, 8500);
+  }
+
+  // Toggle Auto-Slide antar tab + Auto-Scroll lembut
+  function toggleAutoCycle() {
+    setAutoMode(!autoMode);
+    tampilToast(autoMode ? 'Auto-Slide aktif ▶' : 'Mode manual ⏸');
+  }
+
+  function setAutoMode(aktif) {
+    autoMode = aktif;
+    const dot = document.getElementById('autoDot');
+    const label = document.getElementById('autoLabel');
+
+    if (!dot || !label) return;
+
+    clearInterval(autoTimer);
+    if (autoMode) {
+      dot.classList.remove('bg-emerald-400/50');
+      dot.classList.add('bg-goldSoft-400', 'animate-ping');
+      label.innerText = sedangDitekan ? 'Jeda' : 'Auto';
+      mulaiIntervalSlide();
+    } else {
+      dot.classList.remove('bg-goldSoft-400', 'animate-ping');
+      dot.classList.add('bg-emerald-400/50');
+      label.innerText = 'Manual';
+    }
+  }
+
+  // Animasi Auto-Scroll vertikal halus di dalam area daftar (berhenti saat ditekan)
+  function jalankanAutoScroll() {
+    const scroller = document.getElementById('scrollContainer');
+    if (autoMode && !sedangDitekan && scroller && Date.now() > jedaScrollSampai) {
+      const maxScroll = scroller.scrollHeight - scroller.clientHeight;
+      if (maxScroll > 4) {
+        scroller.scrollTop += 0.35 * arahScroll;
+        if (scroller.scrollTop >= maxScroll - 1) {
+          arahScroll = -1;
+          jedaScrollSampai = Date.now() + 1400;
+        } else if (scroller.scrollTop <= 0) {
+          arahScroll = 1;
+          jedaScrollSampai = Date.now() + 1400;
+        }
+      }
+    }
+    scrollFrame = requestAnimationFrame(jalankanAutoScroll);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const appRoot = document.getElementById('appRoot');
+    if (appRoot) {
+      appRoot.addEventListener('touchstart', tekanLayarMulai, { passive: true });
+      appRoot.addEventListener('touchend', lepasLayarSelesai, { passive: true });
+      appRoot.addEventListener('touchcancel', lepasLayarSelesai, { passive: true });
+      appRoot.addEventListener('mousedown', tekanLayarMulai);
+      window.addEventListener('mouseup', lepasLayarSelesai);
+    }
+
+    bukaTab('bkm');
+    setAutoMode(true);
+    jalankanAutoScroll();
+    haditsTimer = setInterval(() => {
+      indeksHadits = (indeksHadits + 1) % daftarHadits.length;
+      tampilkanHadits(indeksHadits);
+    }, 7000);
+  });
+
+  // Modal Ringkasan Proposal
+  function bukaModalProposal() {
+    const modal = document.getElementById('modalProposal');
+    if (!modal) return;
+    tekanLayarMulai();
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  function tutupModalProposal(e) {
+    const modal = document.getElementById('modalProposal');
+    if (!modal) return;
+    if (!e || e.target === modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      lepasLayarSelesai();
+    }
+  }
+
+  function salinRingkasanProposal() {
+    const ringkasan = [
+      'PROPOSAL REHABILITASI MASJID AL-IKHLAS',
+      'Lokasi: Lingk. V Melati Seberang, Kel. Sidangkal, Kec. Padangsidimpuan Selatan',
+      'Legalitas: SK KUA Padangsidimpuan Selatan No. 07 Tahun 2026',
+      'Jadwal: November 2026 s.d. Selesai | Total RAB: Rp 157.850.000',
+      'Rekening: Bank Muamalat 2310044539 a.n. MASJID AL - IKHLAS',
+      'Konfirmasi Bendahara (Amri Martua Nasution): 0821 6002 9265'
+    ].join('\n');
+    fallbackSalin(ringkasan);
+    tampilToast('Ringkasan proposal berhasil disalin');
+  }
+
+  // Toast Notification Halus
+  let toastTimer;
+  function tampilToast(pesan) {
+    const toast = document.getElementById('toastBox');
+    if (!toast) return;
+    toast.innerText = pesan;
+    toast.classList.remove('opacity-0', '-translate-y-2');
+    toast.classList.add('opacity-100', 'translate-y-0');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('opacity-100', 'translate-y-0');
+      toast.classList.add('opacity-0', '-translate-y-2');
+    }, 2400);
+  }
+
+  // Salin Rekening dengan Fallback Kompatibel In-App Browser Medsos
+  function salinRek() {
+    const rekEl = document.getElementById('rekText');
+    if (!rekEl) return;
+    const nomor = rekEl.innerText.trim();
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(nomor).then(suksesSalin).catch(() => fallbackSalin(nomor));
+    } else {
+      fallbackSalin(nomor);
+    }
+  }
+
+  function fallbackSalin(teks) {
+    const el = document.createElement('textarea');
+    el.value = teks;
+    el.style.position = 'fixed';
+    el.style.opacity = '0';
+    document.body.appendChild(el);
+    el.focus();
+    el.select();
+    try {
+      document.execCommand('copy');
+      suksesSalin();
+    } catch (e) {
+      tampilToast('No. Rek Muamalat: ' + teks);
+    }
+    document.body.removeChild(el);
+  }
+
+  function suksesSalin() {
+    const btn = document.getElementById('salinBtn');
+    const lbl = document.getElementById('salinLabel');
+    if (!btn || !lbl) return;
+    btn.classList.remove('bg-goldSoft-500', 'text-emeraldSoft-950');
+    btn.classList.add('bg-emerald-500', 'text-white');
+    lbl.innerText = 'Tersalin ✓';
+    tampilToast('Nomor rekening disalin!');
+    setTimeout(() => {
+      btn.classList.remove('bg-emerald-500', 'text-white');
+      btn.classList.add('bg-goldSoft-500', 'text-emeraldSoft-950');
+      lbl.innerText = 'Salin Rek';
+    }, 2400);
+  }
+
+  // Simpan Kontak Bendahara (.vcf)
+  function simpanKontak() {
+    const vcard = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:Nasution;Amri Martua;;;',
+      'FN:Amri Martua Nasution (Bendahara Masjid Al-Ikhlas)',
+      'ORG:BKM Masjid Al-Ikhlas Sidangkal',
+      'TEL;TYPE=CELL,VOICE:+6282160029265',
+      'END:VCARD'
+    ].join('\n');
+
+    const blob = new Blob([vcard], { type: 'text/vcard' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Bendahara_Masjid_Al_Ikhlas.vcf';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    tampilToast('Mengunduh kontak Bendahara BKM...');
+  }
+
+  // Bagikan Flyer via Web Share API / Clipboard
+  function bagikanFlyer() {
+    const shareText = "Mari berpartisipasi dalam Program Rehabilitasi Masjid Al-Ikhlas Lingk. V Sidangkal. Bank Muamalat: 2310044539 a.n. MASJID AL-IKHLAS (Konfirmasi WA Bendahara: 0821-6002-9265).";
+    if (navigator.share) {
+      navigator.share({
+        title: 'Donasi Rehabilitasi Masjid Al-Ikhlas',
+        text: shareText,
+        url: window.location.href
+      }).catch(() => {});
+    } else {
+      fallbackSalin(shareText);
+      tampilToast('Info donasi disalin, siap ditempel ke WhatsApp!');
+    }
+  }
+</script>
+
+</body>
+</html>
